@@ -265,9 +265,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   /* Layout: foto grande izquierda + recuadro formulario derecha */
   .contacto-grid {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
     margin-bottom: 3rem;
   }
 
@@ -278,10 +278,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .contacto-foto::before {
     content: '';
     position: absolute;
-    top: 16px;
-    left: 16px;
-    right: -16px;
-    bottom: -16px;
+    top: 18px;
+    left: 18px;
+    right: -18px;
+    bottom: -18px;
     border: 1px solid rgba(158, 124, 63, 0.5);
     pointer-events: none;
     z-index: 0;
@@ -294,7 +294,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     height: auto;
     display: block;
     border-radius: 2px;
-    box-shadow: 0 20px 48px rgba(13, 27, 46, 0.18);
+    box-shadow: 0 22px 52px rgba(13, 27, 46, 0.2);
   }
 
   .form-wrapper {
