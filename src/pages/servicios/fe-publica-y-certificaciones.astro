@@ -1,18 +1,44 @@
 ---
-import RamoPage from '../../components/RamoPage.astro';
+import ServicioTabs from '../../components/ServicioTabs.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const servicios = [
+  {
+    label: 'Fe de Hechos',
+    titulo: 'Fe de Hechos',
+    desc: 'Damos fe de hechos y situaciones que presenciamos directamente, haciéndolos constar en acta notarial para que surtan efectos legales como prueba frente a terceros o autoridades.',
+  },
+  {
+    label: 'Certificación de Documentos',
+    titulo: 'Certificación de Documentos',
+    desc: 'Cotejamos y certificamos que las copias de un documento son fiel reproducción de su original, otorgándoles valor y certeza jurídica.',
+  },
+  {
+    label: 'Ratificación de Firmas',
+    titulo: 'Ratificación de Firmas',
+    desc: 'Hacemos constar que las firmas plasmadas en un documento fueron reconocidas ante notario por quienes las suscriben, dándoles autenticidad y certeza.',
+  },
+  {
+    label: 'Protocolización de Actas',
+    titulo: 'Protocolización de Actas',
+    desc: 'Incorporamos al protocolo notarial actas y documentos para dotarlos de fecha cierta y plena validez legal frente a terceros.',
+  },
+  {
+    label: 'Actas Fuera de Protocolo',
+    titulo: 'Actas Fuera de Protocolo',
+    desc: 'Expedimos las actas y certificaciones que, por su naturaleza, se asientan fuera del protocolo, con la seguridad jurídica que otorga la fe pública notarial.',
+  },
+  {
+    label: 'Avisos Notariales',
+    titulo: 'Avisos Notariales',
+    desc: 'Realizamos los avisos y notificaciones que la ley encomienda al notario ante autoridades y registros, dando certeza y cumplimiento a las obligaciones legales correspondientes.',
+  },
+];
 ---
 
-<RamoPage
+<ServicioTabs
   titulo="Fe Pública y Certificaciones"
   intro="Hacemos constar hechos, ratificamos firmas y certificamos documentos al amparo de la fe pública notarial."
   imagen={`${base}/images/cert.jpg`}
-  servicios={[
-    'Fe de hechos',
-    'Certificación de documentos',
-    'Ratificación de firmas',
-    'Protocolización de actas',
-    'Actas fuera de protocolo',
-    'Avisos notariales',
-  ]}
+  servicios={servicios}
 />

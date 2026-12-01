@@ -1,20 +1,54 @@
 ---
-import RamoPage from '../../components/RamoPage.astro';
+import ServicioTabs from '../../components/ServicioTabs.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const servicios = [
+  {
+    label: 'Testamentos',
+    titulo: 'Testamentos',
+    desc: 'Elaboramos el testamento público abierto, el instrumento mediante el cual una persona dispone de sus bienes y derechos para después de su fallecimiento, garantizando el respeto a su última voluntad con total confidencialidad.',
+  },
+  {
+    label: 'Adjudicación por Herencia',
+    titulo: 'Adjudicación por Herencia',
+    desc: 'Formalizamos la transmisión de los bienes del patrimonio hereditario a favor de los herederos reconocidos, con la escrituración e inscripción registral correspondiente.',
+  },
+  {
+    label: 'Declaraciones Patrimoniales',
+    titulo: 'Declaraciones Patrimoniales',
+    desc: 'Hacemos constar mediante fe pública la situación patrimonial de una persona, con los efectos legales que la autoridad o la operación requieran.',
+  },
+  {
+    label: 'Sucesión Testamentaria',
+    titulo: 'Sucesión Testamentaria',
+    desc: 'Tramitamos ante notario la sucesión cuando existe testamento, desde la radicación y reconocimiento de herederos hasta la adjudicación de los bienes, de forma ágil y segura.',
+  },
+  {
+    label: 'Sucesión Intestamentaria',
+    titulo: 'Sucesión Intestamentaria',
+    desc: 'Tramitamos la sucesión cuando no existe testamento, determinando a los herederos conforme a la ley y formalizando la adjudicación del patrimonio hereditario.',
+  },
+  {
+    label: 'Protocolización de Hijuela',
+    titulo: 'Protocolización de Hijuela',
+    desc: 'Incorporamos al protocolo notarial la hijuela que detalla los bienes adjudicados a cada heredero, dándole plena validez y efectos legales.',
+  },
+  {
+    label: 'Cesión de Derechos Hereditarios',
+    titulo: 'Cesión de Derechos Hereditarios',
+    desc: 'Formalizamos la transmisión que un heredero hace de sus derechos sobre la herencia a favor de otra persona, con la certeza jurídica correspondiente.',
+  },
+  {
+    label: 'Repudio de Derechos Hereditarios',
+    titulo: 'Repudio de Derechos Hereditarios',
+    desc: 'Hacemos constar la renuncia expresa de un heredero a los derechos que le corresponden en una sucesión, con plena validez legal.',
+  },
+];
 ---
 
-<RamoPage
+<ServicioTabs
   titulo="Patrimoniales y Sucesorios"
   intro="Planeación y resguardo del patrimonio personal y familiar, con asesoría confidencial y trámites sucesorios completos."
   imagen={`${base}/images/sucesorio.jpg`}
-  servicios={[
-    'Testamentos',
-    'Adjudicación por herencia',
-    'Declaraciones patrimoniales',
-    'Sucesión testamentaria',
-    'Sucesión intestamentaria',
-    'Protocolización de Hijuela',
-    'Cesión de Derechos Hereditarios',
-    'Repudio de Derechos Hereditarios',
-  ]}
+  servicios={servicios}
 />

@@ -1,15 +1,29 @@
 ---
-import RamoPage from '../../components/RamoPage.astro';
+import ServicioTabs from '../../components/ServicioTabs.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const servicios = [
+  {
+    label: 'Capitulaciones Matrimoniales',
+    titulo: 'Capitulaciones Matrimoniales',
+    desc: 'Formalizamos los pactos mediante los cuales los cónyuges establecen el régimen patrimonial de su matrimonio —sociedad conyugal o separación de bienes— así como sus modificaciones, con plena validez legal.',
+  },
+  {
+    label: 'Convenio de Divorcio',
+    titulo: 'Convenio de Divorcio',
+    desc: 'Instrumentamos el convenio que regula los efectos del divorcio, incluyendo la liquidación de la sociedad conyugal y demás acuerdos patrimoniales entre las partes.',
+  },
+  {
+    label: 'Reconocimiento de Hijos',
+    titulo: 'Reconocimiento de Hijos',
+    desc: 'Hacemos constar ante fe pública el reconocimiento voluntario de la filiación, otorgando certeza jurídica al vínculo entre padres e hijos.',
+  },
+];
 ---
 
-<RamoPage
+<ServicioTabs
   titulo="Familiares"
   intro="Actos notariales en materia familiar para formalizar acuerdos, regímenes patrimoniales y vínculos jurídicos personales."
   imagen={`${base}/images/matrim.jpg`}
-  servicios={[
-    'Capitulaciones matrimoniales',
-    'Convenio de divorcio',
-    'Reconocimiento de hijos',
-  ]}
+  servicios={servicios}
 />

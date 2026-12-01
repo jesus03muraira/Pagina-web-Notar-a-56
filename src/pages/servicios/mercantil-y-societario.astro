@@ -1,17 +1,39 @@
 ---
-import RamoPage from '../../components/RamoPage.astro';
+import ServicioTabs from '../../components/ServicioTabs.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const servicios = [
+  {
+    label: 'Constitución de Sociedades',
+    titulo: 'Constitución de Sociedades',
+    desc: 'Formalizamos ante fe pública la creación de sociedades mercantiles y civiles, redactando los estatutos conforme a la voluntad de los socios y al marco legal vigente, con su correspondiente inscripción en el Registro Público de Comercio.',
+  },
+  {
+    label: 'Actas de Asamblea',
+    titulo: 'Actas de Asamblea',
+    desc: 'Protocolizamos las asambleas ordinarias y extraordinarias de socios o accionistas, dando fe de los acuerdos adoptados y otorgándoles plena validez legal frente a terceros.',
+  },
+  {
+    label: 'Poderes Mercantiles',
+    titulo: 'Poderes Mercantiles',
+    desc: 'Otorgamiento de poderes a favor de representantes de la sociedad para actos de administración, dominio, pleitos y cobranzas, con la amplitud de facultades que cada operación requiere.',
+  },
+  {
+    label: 'Fusiones y Escisiones',
+    titulo: 'Fusiones y Escisiones',
+    desc: 'Instrumentamos los procesos de fusión de dos o más sociedades en una sola, así como la escisión de una sociedad en varias, con la seguridad jurídica y el registro que estas operaciones corporativas exigen.',
+  },
+  {
+    label: 'Reformas de Estatutos',
+    titulo: 'Reformas de Estatutos',
+    desc: 'Formalizamos las modificaciones a los estatutos sociales —cambio de denominación, objeto social, capital, domicilio u órganos de administración— con su debida protocolización e inscripción registral.',
+  },
+];
 ---
 
-<RamoPage
+<ServicioTabs
   titulo="Mercantil y Societario"
   intro="Constitución, modificación y operaciones corporativas de sociedades mercantiles y civiles, con apego al marco legal vigente."
   imagen={`${base}/images/mercantil.jpg`}
-  servicios={[
-    'Constitución de sociedades',
-    'Actas de asamblea',
-    'Poderes mercantiles',
-    'Fusiones y escisiones',
-    'Reformas de estatutos',
-  ]}
+  servicios={servicios}
 />

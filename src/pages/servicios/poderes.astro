@@ -1,17 +1,39 @@
 ---
-import RamoPage from '../../components/RamoPage.astro';
+import ServicioTabs from '../../components/ServicioTabs.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const servicios = [
+  {
+    label: 'Pleitos y Cobranzas',
+    titulo: 'Poder General para Pleitos y Cobranzas',
+    desc: 'Otorgamos el poder que faculta al apoderado para representar al poderdante en toda clase de juicios y gestiones de cobranza, con las facultades generales y especiales que la ley requiere.',
+  },
+  {
+    label: 'Administración',
+    titulo: 'Poder General para Actos de Administración',
+    desc: 'Facultamos al apoderado para administrar bienes y negocios del poderdante, realizando los actos de gestión y conservación que la administración requiere.',
+  },
+  {
+    label: 'Actos de Dominio',
+    titulo: 'Poder General para Actos de Dominio',
+    desc: 'Otorgamos el poder más amplio, que faculta al apoderado para disponer de los bienes del poderdante como dueño, incluyendo su venta, gravamen o transmisión.',
+  },
+  {
+    label: 'Poder Especial',
+    titulo: 'Poder Especial',
+    desc: 'Instrumentamos poderes limitados a uno o varios actos específicos, definiendo con precisión las facultades otorgadas para una gestión determinada.',
+  },
+  {
+    label: 'Revocación de Poderes',
+    titulo: 'Revocación de Poderes',
+    desc: 'Formalizamos la revocación de poderes previamente otorgados, dejando sin efecto las facultades conferidas al apoderado con plena validez legal.',
+  },
+];
 ---
 
-<RamoPage
+<ServicioTabs
   titulo="Poderes"
   intro="Otorgamiento, modificación y revocación de poderes notariales para personas físicas y morales, con la amplitud de facultades que cada caso requiere."
   imagen={`${base}/images/poder.jpg`}
-  servicios={[
-    'Poder general para pleitos y cobranzas',
-    'Poder general para actos de administración',
-    'Poder general para actos de dominio',
-    'Poder especial',
-    'Revocación de poderes',
-  ]}
+  servicios={servicios}
 />
