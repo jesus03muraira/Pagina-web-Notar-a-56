@@ -9,47 +9,61 @@ const membresias = [
 
 <section class="notario-section" id="notario">
   <div class="container notario-inner">
+    <div class="notario-layout">
 
-    <!-- Header editorial -->
-    <header class="notario-header reveal">
-      <div class="notario-eyebrow">
-        <span class="eyebrow-line"></span>
-        <span>Trayectoria</span>
+      <!-- Columna izquierda: información -->
+      <div class="notario-info">
+
+        <!-- Header editorial -->
+        <header class="notario-header reveal">
+          <div class="notario-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Trayectoria</span>
+          </div>
+          <h2 class="notario-titulo">
+            <span class="titulo-small">El</span>
+            <span class="titulo-large">Notario</span>
+          </h2>
+          <p class="notario-nombre">Lic. Sergio de Jesús Gil Valdez</p>
+        </header>
+
+        <!-- Biografía -->
+        <div class="notario-bio">
+          <p class="reveal" style="--delay: 0.08s">
+            Licenciado en Derecho por el Tecnológico de Monterrey (ITESM); obtuvo la
+            maestría LLM en (x), trabajó en (...).
+          </p>
+          <p class="reveal" style="--delay: 0.16s">
+            El (x) de (x) del año (x) recibió la patente de Notario Público Titular de la
+            Notaría Pública No. 56, con demarcación notarial en el Primer Distrito Registral
+            y domicilio en el municipio de Santa Catarina, Nuevo León.
+          </p>
+        </div>
+
+        <!-- Membresías -->
+        <aside class="notario-membresias reveal" style="--delay: 0.24s">
+          <span class="membresias-label">Miembro activo de</span>
+          <ul>
+            {membresias.map(m => (
+              <li>
+                <span class="membresia-mark" aria-hidden="true"></span>
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+
       </div>
-      <h2 class="notario-titulo">
-        <span class="titulo-small">El</span>
-        <span class="titulo-large">Notario</span>
-      </h2>
-      <p class="notario-nombre">Lic. Sergio de Jesús Gil Valdez</p>
-    </header>
 
-    <div class="notario-grid">
-
-      <!-- Biografía -->
-      <div class="notario-bio">
-        <p class="reveal" style="--delay: 0.08s">
-          Licenciado en Derecho por el Tecnológico de Monterrey (ITESM); obtuvo la
-          maestría LLM en (x), trabajó en (...).
-        </p>
-        <p class="reveal" style="--delay: 0.16s">
-          El (x) de (x) del año (x) recibió la patente de Notario Público Titular de la
-          Notaría Pública No. 56, con demarcación notarial en el Primer Distrito Registral
-          y domicilio en el municipio de Santa Catarina, Nuevo León.
-        </p>
+      <!-- Columna derecha: foto -->
+      <div class="notario-foto reveal reveal--right" style="--delay: 0.2s">
+        <div class="notario-foto-wrapper">
+          <img
+            src={`${base}/images/notario-retrato.jpg`}
+            alt="Lic. Sergio de Jesús Gil Valdez, Notario Público No. 56"
+          />
+        </div>
       </div>
-
-      <!-- Membresías -->
-      <aside class="notario-membresias reveal" style="--delay: 0.24s">
-        <span class="membresias-label">Miembro activo de</span>
-        <ul>
-          {membresias.map(m => (
-            <li>
-              <span class="membresia-mark" aria-hidden="true"></span>
-              <span>{m}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
 
     </div>
   </div>
@@ -87,8 +101,7 @@ const membresias = [
 
   /* Header editorial */
   .notario-header {
-    max-width: 760px;
-    margin-bottom: 3.5rem;
+    margin-bottom: 2.75rem;
   }
 
   .notario-eyebrow {
@@ -146,12 +159,16 @@ const membresias = [
     letter-spacing: 0.04em;
   }
 
-  /* Grid bio + membresías */
-  .notario-grid {
+  /* Layout de dos columnas: info + foto */
+  .notario-layout {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 4rem;
-    align-items: start;
+    grid-template-columns: 1fr 40%;
+    gap: 4.5rem;
+    align-items: center;
+  }
+
+  .notario-bio {
+    margin-bottom: 2.75rem;
   }
 
   .notario-bio p {
@@ -205,6 +222,43 @@ const membresias = [
     transform: rotate(45deg);
   }
 
+  /* Foto del notario */
+  .notario-foto {
+    position: relative;
+  }
+
+  .notario-foto-wrapper {
+    position: relative;
+  }
+
+  /* Marco dorado desplazado */
+  .notario-foto-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: -16px;
+    bottom: -16px;
+    border: 1px solid rgba(158, 124, 63, 0.55);
+    pointer-events: none;
+    z-index: 0;
+    transition: border-color 0.4s ease;
+  }
+
+  .notario-foto:hover .notario-foto-wrapper::before {
+    border-color: rgba(158, 124, 63, 0.9);
+  }
+
+  .notario-foto-wrapper img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 24px 60px rgba(13, 27, 46, 0.18);
+  }
+
   /* Reveal */
   .reveal {
     opacity: 0;
@@ -216,9 +270,13 @@ const membresias = [
     will-change: opacity, transform;
   }
 
+  .reveal--right {
+    transform: translateX(40px);
+  }
+
   .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateX(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -226,9 +284,13 @@ const membresias = [
   }
 
   @media (max-width: 900px) {
-    .notario-grid {
+    .notario-layout {
       grid-template-columns: 1fr;
-      gap: 2.5rem;
+      gap: 3rem;
+    }
+    .notario-foto {
+      max-width: 420px;
+      order: -1;
     }
     .notario-membresias {
       max-width: 480px;
