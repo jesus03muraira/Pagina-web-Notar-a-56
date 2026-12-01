@@ -26,10 +26,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       <!-- 1. Formulario "Envíanos un mensaje" -->
       <div class="form-wrapper">
-        <h2>Envíanos un mensaje</h2>
-        <p class="form-intro">
-          Completa el formulario y te contactaremos en un plazo máximo de 24 horas hábiles.
-        </p>
+        <div class="form-head">
+          <div class="form-head-text">
+            <h2>Envíanos un mensaje</h2>
+            <p class="form-intro">
+              Completa el formulario y te contestaremos a la brevedad.
+            </p>
+            <p class="form-intro form-intro-redes">
+              Escríbenos por aquí, o por cualquiera de nuestras redes sociales.
+            </p>
+          </div>
+          <div class="form-head-foto">
+            <img
+              src={`${base}/images/notario-telefono.jpg`}
+              alt="Lic. Sergio Gil — Notaría Pública No. 56"
+              loading="lazy"
+            />
+          </div>
+        </div>
         <form class="contact-form" id="contactForm">
           <div class="form-row">
             <div class="form-group">
@@ -251,6 +265,44 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin-bottom: 3rem;
   }
 
+  /* Encabezado del formulario: texto + foto */
+  .form-head {
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .form-head-foto {
+    position: relative;
+  }
+
+  .form-head-foto::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: -12px;
+    bottom: -12px;
+    border: 1px solid rgba(158, 124, 63, 0.5);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .form-head-foto img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    box-shadow: 0 16px 36px rgba(13, 27, 46, 0.16);
+  }
+
   .form-wrapper h2 {
     font-family: var(--font-serif);
     color: var(--color-navy);
@@ -261,7 +313,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .form-intro {
     color: var(--color-text-muted);
     font-size: 0.9rem;
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-intro-redes {
+    margin-bottom: 0;
   }
 
   .contact-form {
@@ -458,6 +514,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
     .info-row {
       grid-template-columns: 1fr;
+    }
+    .form-head {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .form-head-foto {
+      max-width: 260px;
+      margin: 0 auto;
     }
   }
 </style>
