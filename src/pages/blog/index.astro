@@ -2,6 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+// ⚠️ Reels de Instagram — reemplazar por los links reales del notario.
+// Deben ser reels/posts PÚBLICOS. Formato: https://www.instagram.com/reel/XXXXXXXXXX/
+const reels = [
+  'https://www.instagram.com/reel/C8Qw1gER2kL/',
+  'https://www.instagram.com/reel/C8Qw1gER2kL/',
+  'https://www.instagram.com/reel/C8Qw1gER2kL/',
+];
+
 const posts = [
   {
     slug: 'prohiben-latifundios-115-anos',
@@ -55,6 +63,29 @@ const posts = [
     <img src={`${base}/images/blog.jpg`} alt="Blog del Notario" />
   </div>
 
+  <!-- Reels de Instagram (Opción A: embed oficial) -->
+  <section class="reels-section">
+    <div class="container">
+      <div class="reels-head">
+        <span class="reels-eyebrow">En redes</span>
+        <h2 class="reels-titulo">Videos en Instagram</h2>
+        <p class="reels-intro">
+          Cápsulas y consejos legales del notario. Toca un video para verlo en Instagram.
+        </p>
+      </div>
+
+      <div class="reels-grid">
+        {reels.map(url => (
+          <blockquote
+            class="instagram-media"
+            data-instgrm-permalink={url}
+            data-instgrm-version="14"
+          ></blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Posts -->
   <section class="section blog-section">
     <div class="container blog-layout">
@@ -102,6 +133,9 @@ const posts = [
   </section>
 </Layout>
 
+<!-- Script oficial de Instagram para renderizar los embeds -->
+<script is:inline async src="https://www.instagram.com/embed.js"></script>
+
 <style>
   .page-hero {
     background: var(--color-navy);
@@ -135,6 +169,60 @@ const posts = [
     width: 100%;
     height: auto;
     display: block;
+  }
+
+  /* ── Reels de Instagram ── */
+  .reels-section {
+    background: var(--color-navy);
+    padding: 4.5rem 0;
+    border-bottom: 3px solid var(--color-gold);
+  }
+
+  .reels-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3rem;
+  }
+
+  .reels-eyebrow {
+    display: inline-block;
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .reels-titulo {
+    font-family: var(--font-serif);
+    color: var(--color-white);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .reels-intro {
+    color: rgba(255,255,255,0.72);
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .reels-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  /* El embed de Instagram trae su propio ancho; lo encuadramos */
+  .reels-grid :global(.instagram-media) {
+    margin: 0 !important;
+    min-width: 300px !important;
+    max-width: 328px !important;
+    width: 100% !important;
+    flex: 0 1 328px;
   }
 
   .blog-section {
