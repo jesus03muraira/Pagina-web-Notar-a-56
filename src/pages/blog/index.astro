@@ -264,12 +264,12 @@ const posts = [
     box-shadow: 0 20px 44px rgba(0,0,0,0.35);
   }
 
-  /* Portada más cuadrada (4:5) */
+  /* Portada cuadrada, foto completa sin recorte */
   .reel-cover {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     background-color: #0a1628;
-    background-size: cover;
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
@@ -289,9 +289,9 @@ const posts = [
     z-index: 0;
   }
 
-  /* Si hay imagen, un velo oscuro para contraste del play */
+  /* Si hay imagen, un velo tenue para contraste del play */
   .reel-cover[style*="background-image"]::before {
-    background: linear-gradient(to top, rgba(6,14,31,0.55) 0%, rgba(6,14,31,0.1) 45%, rgba(6,14,31,0.25) 100%);
+    background: linear-gradient(to top, rgba(6,14,31,0.35) 0%, rgba(6,14,31,0) 40%);
   }
 
   .reel-ig {
