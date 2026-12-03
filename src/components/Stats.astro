@@ -136,7 +136,7 @@
   // Contador de escrituras
   const el = document.getElementById('counter-escrituras');
   if (el) {
-    const target = 1000;
+    const target = 1700;
     const duration = 3000;
     let started = false;
 
@@ -150,7 +150,7 @@
         const value = Math.floor(eased * target);
         el.textContent = `+${value.toLocaleString('es-MX')}`;
         if (progress < 1) requestAnimationFrame(tick);
-        else el.textContent = '+1,000';
+        else el.textContent = '+1,700';
       };
       requestAnimationFrame(tick);
     };
